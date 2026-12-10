@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-011412-9A47-VomEndeShahbeigiStochasticGeneratorOptimalTwenty",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be the set in Eq. (10) of the paper. Is every real $3\\times3$ column-stochastic matrix a product of 20 matrices from $G$, and does there exist a real $3\\times3$ column-stochastic matrix that cannot be written as a product of 19 matrices from $G$?",
+          "title": "Vom Ende–Shahbeigi conjecture on the optimal 20-factor bound for 3 × 3 stochastic matrices",
+          "value": "The conjecture asks for the exact worst-case number of operations needed to realize a three-state classical channel using the specific operations in Eq. (10)."
+        },
+        "zh": {
+          "statement": "设 $G$ 为论文式 (10) 给出的集合。任意实 $3\\times3$ 列随机矩阵是否都能写成 $G$ 中 20 个矩阵的乘积，且是否存在一个实 $3\\times3$ 列随机矩阵无法写成 $G$ 中 19 个矩阵的乘积？",
+          "title": "vom Ende–Shahbeigi 关于三阶随机矩阵最优 20 因子界的猜想",
+          "value": "该猜想考察只使用式 (10) 中的操作实现三状态经典通道时，最坏情况下所需的确切操作次数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Frederik vom Ende",
+          "Fereshte Shahbeigi"
+        ],
+        "locator": "§4 (Outlook), p. 15 (PDF p. 15), first paragraph, “is the upper bound NG (S) ≤ 20 in Theorem 3 optimal? We conjecture that this is true”.",
+        "path": "README.md",
+        "prior_credit": "Vom Ende and Shahbeigi state the 20-factor upper bound in Theorem 3 and conjecture its optimality in §4. TrureTuring’s fixed declaration refutes the conjecture by exhibiting a column-stochastic matrix outside the 20-fold product set.",
+        "revision": "27122ad7584c971d672087448337fbf8a4632ec5",
+        "sha256": "97cd592c6cc51379f344c050edb89af2d2a38aa98b89ff43b9838649e971647b"
+      },
+      "state": "preparing",
+      "target_digest": "9c89633c098e193c17371377cece40452e215b9083ab1abe855c822b6675da8f"
+    }
+  }
 }
