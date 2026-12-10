@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Frederik vom Ende and Fereshte Shahbeigi, “Generating Sets of Stochastic Matrices,” arXiv:2411.18946v2 (1 February 2025). §4 (Outlook), p. 15 (PDF p. 15), first paragraph, “is the upper bound NG (S) ≤ 20 in Theorem 3 optimal? We conjecture that this is true”.",
+      "id": "original-optimality-question",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  (∀ A ∈ Matrix.colStochastic ℝ (Fin 3), A ∈ StochasticGeneratorSet.genPow 20) ∧\n  (∃ A ∈ Matrix.colStochastic ℝ (Fin 3), A ∉ StochasticGeneratorSet.genPow 19)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $s(3)$ for the real $3\\times3$ matrices with nonnegative entries and each column summing to $1$.",
+      "id": "column-stochastic-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  (∀ A ∈ Matrix.colStochastic ℝ (Fin 3), A ∈ StochasticGeneratorSet.genPow 20) ∧\n  (∃ A ∈ Matrix.colStochastic ℝ (Fin 3), A ∉ StochasticGeneratorSet.genPow 19)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The set $G$ is given by\n\n$$\n\\begin{aligned}\nG &= \\{P\\}\\cup\\operatorname{conv}_{\\mathbb R}\\{I_3,V_1,V_2,V_3\\},\\\\\nP &= \\begin{pmatrix}0&1&0\\\\1&0&0\\\\0&0&1\\end{pmatrix},\n& V_1 &= \\begin{pmatrix}1&0&1\\\\0&1&0\\\\0&0&0\\end{pmatrix},\\\\\nV_2 &= \\begin{pmatrix}1&0&1\\\\0&0&0\\\\0&1&0\\end{pmatrix},\n& V_3 &= \\begin{pmatrix}0&0&1\\\\1&0&0\\\\0&1&0\\end{pmatrix}.\n\\end{aligned}\n$$",
+      "id": "eq10-generator-set",
+      "lean_fragment": "def StochasticGeneratorSet.V1 : Matrix (Fin 3) (Fin 3) ℝ :=\n  !![1, 0, 1; 0, 1, 0; 0, 0, 0]\n\ndef StochasticGeneratorSet.V2 : Matrix (Fin 3) (Fin 3) ℝ :=\n  !![1, 0, 1; 0, 0, 0; 0, 1, 0]\n\ndef StochasticGeneratorSet.V3 : Matrix (Fin 3) (Fin 3) ℝ :=\n  !![0, 0, 1; 1, 0, 0; 0, 1, 0]\n\ndef StochasticGeneratorSet.swap12 : Matrix (Fin 3) (Fin 3) ℝ :=\n  (Equiv.swap (0 : Fin 3) 1).permMatrix ℝ\n\n/-- The generators specified in Eq. (10). -/\nnoncomputable def StochasticGeneratorSet.gen : Set (Matrix (Fin 3) (Fin 3) ℝ) :=\n  {StochasticGeneratorSet.swap12} ∪\n    convexHull ℝ {1, StochasticGeneratorSet.V1, StochasticGeneratorSet.V2,\n      StochasticGeneratorSet.V3}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $I_3$ is the identity. Factors may repeat and are combined by ordinary matrix multiplication. Since $I_3\\in G$, any product of at most $m$ factors can be padded to exactly $m$ factors.",
+      "id": "factor-length-definition",
+      "lean_fragment": "noncomputable def StochasticGeneratorSet.genPow : ℕ → Set (Matrix (Fin 3) (Fin 3) ℝ) :=\n  Nat.rec {1} (fun _ s => {A | ∃ g ∈ StochasticGeneratorSet.gen, ∃ w ∈ s, A = g * w})",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "## Original statement\n\nLet $G$ be the set in Eq. (10) of the paper. Is every real $3\\times3$ column-stochastic matrix a product of 20 matrices from $G$, and does there exist a real $3\\times3$ column-stochastic matrix that cannot be written as a product of 19 matrices from $G$?",
+      "id": "frozen-target-quantifiers",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  (∀ A ∈ Matrix.colStochastic ℝ (Fin 3), A ∈ StochasticGeneratorSet.genPow 20) ∧\n  (∃ A ∈ Matrix.colStochastic ℝ (Fin 3), A ∉ StochasticGeneratorSet.genPow 19)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $G$ be the set in Eq. (10) of the paper. Is every real $3\\times3$ column-stochastic matrix a product of 20 matrices from $G$, and does there exist a real $3\\times3$ column-stochastic matrix that cannot be written as a product of 19 matrices from $G$?",
+      "id": "fixed-refutation-declaration",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  (∀ A ∈ Matrix.colStochastic ℝ (Fin 3), A ∈ StochasticGeneratorSet.genPow 20) ∧\n  (∃ A ∈ Matrix.colStochastic ℝ (Fin 3), A ∉ StochasticGeneratorSet.genPow 19)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-27122ad7584c971d672087448337fbf8a4632ec5",
+  "reading": {
+    "en": {
+      "contribution": "The submitted target records the complete two-part optimality claim with real 3 × 3 column-stochastic matrices, the specified generators, exact factor powers, and the universal and existential quantifiers.",
+      "credit": "The open question is attributed to Frederik vom Ende and Fereshte Shahbeigi at arXiv:2411.18946v2, Section 4, page 15, while the later refutation is credited separately to the fixed TrureTuring declaration.",
+      "motivation": "The paper asks in Section 4 whether the twenty-factor upper bound from Theorem 3 is optimal for the concrete generator set in Eq. (10), and explicitly labels that question a conjecture.",
+      "statement": "Let $G$ be the set in Eq. (10) of the paper. Is every real $3\\times3$ column-stochastic matrix a product of 20 matrices from $G$, and does there exist a real $3\\times3$ column-stochastic matrix that cannot be written as a product of 19 matrices from $G$?",
+      "title": "Vom Ende–Shahbeigi conjecture on the optimal 20-factor bound for 3 × 3 stochastic matrices"
+    },
+    "zh": {
+      "contribution": "提交的目标完整记录了该最优性命题的两个合取部分，包含实三阶列随机矩阵、指定生成元、精确因子幂以及全称和存在量词。",
+      "credit": "开放问题归于 Frederik vom Ende 与 Fereshte Shahbeigi 的 arXiv:2411.18946v2 第 4 节第 15 页，后续否证则单独归于固定的 TrureTuring 声明。",
+      "motivation": "论文第 4 节明确询问式 (10) 生成集的二十因子上界是否最优，并将这一问题表述为猜想。",
+      "statement": "设 $G$ 为论文式 (10) 给出的集合。任意实 $3\\times3$ 列随机矩阵是否都能写成 $G$ 中 20 个矩阵的乘积，且是否存在一个实 $3\\times3$ 列随机矩阵无法写成 $G$ 中 19 个矩阵的乘积？",
+      "title": "vom Ende–Shahbeigi 关于三阶随机矩阵最优 20 因子界的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-011412-9A47-VomEndeShahbeigiStochasticGeneratorOptimalTwenty",
+  "review_scope": {
+    "boundary_cases": "The recursive power starts at the identity and the identity is in the convex hull, so exact powers correctly pad shorter products and cover the m equals 19 and m equals 20 boundary values.",
+    "correspondence": {
+      "conclusion": "The first conjunct asserts twenty-factor coverage for every stochastic matrix, while the second asserts existence of a stochastic matrix outside the nineteen-factor product set.",
+      "correspondence": "The frozen definitions, matrix entries, multiplication direction g * w, and two conjuncts match the fixed upstream claim after namespace renaming.",
+      "definitions": "The domain is the real three by three column-stochastic set, and G is the Eq. (10) union of the transposition with the real convex hull of the identity and V1, V2, V3.",
+      "hypotheses": "The target quantifies A over Matrix.colStochastic ℝ (Fin 3), permits repeated generators, and defines exact products recursively from the singleton identity set.",
+      "reviewer": "site-review-5l12Pjo9HaMQ9SgrvsEyhaKsOyWi00KR_TJ33QqaOSU",
+      "scope": "The fixed declaration proves the negation of the complete conjunction by refuting its first conjunct, without claiming that the nineteen-factor existential component is itself false.",
+      "source_statement": "The source asks whether the Theorem 3 upper bound of twenty factors is optimal and conjectures that it is, which is represented by the target conjunction."
+    },
+    "dependencies": "Solution.lean imports the target and pins TrureTuring revision 127a4c4469f9961df7d842b65d95551a569210a7 before applying the fixed result declaration.",
+    "domains": "All matrices use real entries and Fin 3 indices, with column stochasticity including nonnegativity and unit column sums as in the paper definition of s(3).",
+    "nonvacuity": "The upstream proof supplies an explicit rational stochastic witness outside the twenty-fold generated set, so the refutation is substantive and does not rely on an empty stochastic domain.",
+    "preparer": "site-publication-27122ad7584c971d672087448337fbf8a4632ec5",
+    "reviewer": "site-review-5l12Pjo9HaMQ9SgrvsEyhaKsOyWi00KR_TJ33QqaOSU",
+    "source_sha256": "97cd592c6cc51379f344c050edb89af2d2a38aa98b89ff43b9838649e971647b",
+    "target_digest": "9c89633c098e193c17371377cece40452e215b9083ab1abe855c822b6675da8f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Frederik vom Ende",
+      "Fereshte Shahbeigi"
+    ],
+    "locator": "§4 (Outlook), p. 15 (PDF p. 15), first paragraph, “is the upper bound NG (S) ≤ 20 in Theorem 3 optimal? We conjecture that this is true”.",
+    "path": "README.md",
+    "prior_credit": "Vom Ende and Shahbeigi state the 20-factor upper bound in Theorem 3 and conjecture its optimality in §4. TrureTuring’s fixed declaration refutes the conjecture by exhibiting a column-stochastic matrix outside the 20-fold product set.",
+    "revision": "27122ad7584c971d672087448337fbf8a4632ec5",
+    "sha256": "97cd592c6cc51379f344c050edb89af2d2a38aa98b89ff43b9838649e971647b"
+  },
+  "source_digest": "97cd592c6cc51379f344c050edb89af2d2a38aa98b89ff43b9838649e971647b",
+  "sources": {
+    "README.md": {
+      "sha256": "97cd592c6cc51379f344c050edb89af2d2a38aa98b89ff43b9838649e971647b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef StochasticGeneratorSet.V1 : Matrix (Fin 3) (Fin 3) ℝ :=\n  !![1, 0, 1; 0, 1, 0; 0, 0, 0]\n\ndef StochasticGeneratorSet.V2 : Matrix (Fin 3) (Fin 3) ℝ :=\n  !![1, 0, 1; 0, 0, 0; 0, 1, 0]\n\ndef StochasticGeneratorSet.V3 : Matrix (Fin 3) (Fin 3) ℝ :=\n  !![0, 0, 1; 1, 0, 0; 0, 1, 0]\n\ndef StochasticGeneratorSet.swap12 : Matrix (Fin 3) (Fin 3) ℝ :=\n  (Equiv.swap (0 : Fin 3) 1).permMatrix ℝ\n\n/-- The generators specified in Eq. (10). -/\nnoncomputable def StochasticGeneratorSet.gen : Set (Matrix (Fin 3) (Fin 3) ℝ) :=\n  {StochasticGeneratorSet.swap12} ∪\n    convexHull ℝ {1, StochasticGeneratorSet.V1, StochasticGeneratorSet.V2,\n      StochasticGeneratorSet.V3}\n\n/-- Products of exactly the given number of generators. -/\nnoncomputable def StochasticGeneratorSet.genPow : ℕ → Set (Matrix (Fin 3) (Fin 3) ℝ) :=\n  Nat.rec {1} (fun _ s => {A | ∃ g ∈ StochasticGeneratorSet.gen, ∃ w ∈ s, A = g * w})\n\n/-- Every stochastic matrix is covered at twenty factors, and nineteen factors are insufficient. -/\ndef wishpool_target_prop : Prop :=\n  (∀ A ∈ Matrix.colStochastic ℝ (Fin 3), A ∈ StochasticGeneratorSet.genPow 20) ∧\n  (∃ A ∈ Matrix.colStochastic ℝ (Fin 3), A ∉ StochasticGeneratorSet.genPow 19)\n",
+    "state": "preparing",
+    "target_digest": "9c89633c098e193c17371377cece40452e215b9083ab1abe855c822b6675da8f"
+  },
+  "target_id": "proposition"
+}

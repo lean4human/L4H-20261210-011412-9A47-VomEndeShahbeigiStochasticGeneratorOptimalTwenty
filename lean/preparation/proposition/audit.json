@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The source upper bound is at most twenty, and identity padding justifies the target’s exact twenty power while retaining the nineteen lower-bound question.",
+      "clause": "original-optimality-question",
+      "conclusion": "The target preserves both directions of the proposed optimality claim, including the existence of a matrix that cannot be represented with nineteen factors.",
+      "definitions": "The target names the same G from Eq. (10), with the same transposition and convex-hull generator family described by the paper.",
+      "dependencies": "The paper location is Section 4, page 15, first paragraph, and the frozen README preserves the quoted sentence and its attribution.",
+      "hypotheses": "The real 3 × 3 column-stochastic domain and ordinary matrix products are stated explicitly, and factors may repeat as allowed by Definition 3.",
+      "nonvacuity": "The question is an explicit open conjecture in the Outlook and is not converted into a tautology or an empty-domain statement.",
+      "quantifiers": "The source question concerns the universal twenty-factor upper bound and asks whether it is optimal, while the target expands optimality into universal twenty coverage plus an existential nineteen obstruction.",
+      "scope_and_credit": "This clause credits the conjecture to vom Ende and Shahbeigi and keeps the later TrureTuring refutation as a separate result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin 3 fixes exactly three rows and columns, including all three column-sum constraints and no unmentioned dimension parameter.",
+      "clause": "column-stochastic-domain",
+      "conclusion": "Both conjuncts use the same domain predicate, so the witness and the universal coverage assertion have the intended source scope.",
+      "definitions": "The paper requires nonnegative entries and each column sum equal to one, which is the meaning of the Lean colStochastic predicate at Fin 3.",
+      "dependencies": "The domain comparison uses the paper’s Section 2 definition and the frozen Target.lean predicate without relying on local Lean execution.",
+      "hypotheses": "No row-stochastic, complex, square-size, or positivity restriction beyond the stated real column-stochastic conditions is introduced.",
+      "nonvacuity": "The fixed upstream witness_stochastic theorem establishes that the rational counterexample belongs to this domain.",
+      "quantifiers": "The universal and existential variables A range over exactly the paper’s s(3) domain through Matrix.colStochastic ℝ (Fin 3).",
+      "scope_and_credit": "This is a source-definition correspondence and carries no independent authorship claim beyond the cited paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The singleton swap and the four convex-hull vertices are all retained, including the identity needed for exact-power padding.",
+      "clause": "eq10-generator-set",
+      "conclusion": "The target’s gen is extensionally the paper’s Eq. (10) set, so the twenty and nineteen product claims refer to the same generators.",
+      "definitions": "The entries of V1, V2, V3 and the first-two-coordinate swap in the frozen target agree with Eq. (10), and the convex hull is over the real field.",
+      "dependencies": "The comparison uses Theorem 3 and Eq. (10) on page 12 together with the frozen generator definitions and the fixed declaration file.",
+      "hypotheses": "The identity matrix is one of the convex-hull vertices, the swap is adjoined separately, and ordinary matrix multiplication composes factors in the Lean recursion.",
+      "nonvacuity": "The generator set contains concrete matrices and the upstream refutation constructs a concrete stochastic witness relative to this set.",
+      "quantifiers": "The same fixed set G is used for every factor in both product assertions, with no quantifier over an alternative generating set.",
+      "scope_and_credit": "The generator construction is credited to the cited paper, while the formal refutation is cited only as prior TrureTuring work.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The base case at zero factors is the identity, and because identity lies in gen, at-most-m products can be padded to exactly m as stated in the README.",
+      "clause": "factor-length-definition",
+      "conclusion": "Membership in genPow 20 and exclusion from genPow 19 express the two factor-count assertions in the frozen statement.",
+      "definitions": "The Lean base set {1} and recurrence A = g * w implement products of exactly the requested number of generators, preserving the paper’s factor-count convention.",
+      "dependencies": "The factor semantics are checked against Definition 3 on page 5, the README padding sentence, and the recursive Target.lean definition.",
+      "hypotheses": "The ordinary multiplication order is explicit as g * w, and no commutativity or distinctness condition is imposed on factors.",
+      "nonvacuity": "The fixed result reduces the twenty-coverage claim using a concrete witness and an orbit argument, so the exact-power encoding is exercised.",
+      "quantifiers": "Definition 3 permits a finite sequence of generators with repetition, and the target’s exact-power recursion quantifies one generator and one preceding word at every step.",
+      "scope_and_credit": "This clause verifies formal encoding of the source convention and does not assign the later proof to the paper authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exact power indices are preserved and the identity base makes the target equivalent to the source at-most factor interpretation.",
+      "clause": "frozen-target-quantifiers",
+      "conclusion": "The proposition is the positive optimality claim whose negation is the theorem proved by the supplied solution file.",
+      "definitions": "Its V1, V2, V3, swap12, gen, and genPow definitions reproduce the source matrices and product construction under fresh namespace names.",
+      "dependencies": "The frozen target digest is 9c89633c098e193c17371377cece40452e215b9083ab1abe855c822b6675da8f and is the file imported by Solution.lean.",
+      "hypotheses": "The target uses real Matrix (Fin 3) (Fin 3) entries and the Mathlib column-stochastic predicate, with no hidden assumptions about invertibility.",
+      "nonvacuity": "The target’s domain contains the fixed rational witness, as recorded by the upstream witness_stochastic proof.",
+      "quantifiers": "The frozen target has a conjunction of a universal statement over A and an existential statement over A, with exactly 20 and 19 as the requested powers.",
+      "scope_and_credit": "The frozen proposition records the paper conjecture, while its eventual status is determined by the independent fixed declaration and CI verification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The proof’s power reduction is invoked at 20, while the target’s 19-factor existential clause need not be decided to refute the conjunction.",
+      "clause": "fixed-refutation-declaration",
+      "conclusion": "The result refutes the complete conjunction by showing the first conjunct fails, which is sufficient to prove ¬ wishpool_target_prop.",
+      "definitions": "The fixed declaration defines the same generator matrices, convex hull, exact product recursion, and column-stochastic predicate as the frozen target.",
+      "dependencies": "Solution.lean pins revision 127a4c4469f9961df7d842b65d95551a569210a7 and applies D5.S3.Quantum.Matrix.StochasticGeneratorSetRefutation.result after a definitional change. The source excerpt and Lean fragment anchor the frozen positive claim. The separately checked fixed upstream theorem supplies the negation, as recorded in the cited result file.",
+      "hypotheses": "Its proof obtains the supplied rational witness, proves it stochastic, and derives a contradiction from assumed twenty-factor membership using the orbit obstruction.",
+      "nonvacuity": "The fixed witness is explicitly defined as a rational 3 by 3 matrix and its stochasticity is proved in the declaration file.",
+      "quantifiers": "The upstream claim has the same universal twenty coverage and existential nineteen exclusion, so result : ¬ claim has the required negation direction.",
+      "scope_and_credit": "The result is a TrureTuring formal contribution at the fixed revision, and the source conjecture remains credited to vom Ende and Shahbeigi.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dbfca590d381fac1624e3ba7a2e1e42e86762279f76693de496d1ca98a251948",
+  "repository": "lean4human/L4H-20261210-011412-9A47-VomEndeShahbeigiStochasticGeneratorOptimalTwenty",
+  "reviewer_operation": "site-review-5l12Pjo9HaMQ9SgrvsEyhaKsOyWi00KR_TJ33QqaOSU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the paper definition of s(n) in Section 2, Definition 3, Theorem 3 and Eq. (10) in Section 3.2, and the complete Section 4 Outlook. The four additional Outlook questions are recorded separately with their page 15 or page 16 coordinates, so this target covers only the first independent question. Each clause is now anchored in the frozen README and Target.lean bytes. The paper excerpts and fixed upstream declaration remain independently checked evidence for the mathematical correspondence.",
+  "source_digest": "97cd592c6cc51379f344c050edb89af2d2a38aa98b89ff43b9838649e971647b",
+  "target_id": "proposition"
+}
