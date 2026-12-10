@@ -24,6 +24,30 @@
           "value": "该猜想考察只使用式 (10) 中的操作实现三状态经典通道时，最坏情况下所需的确切操作次数。"
         }
       },
+      "review": {
+        "boundary_cases": "The recursive power starts at the identity and the identity is in the convex hull, so exact powers correctly pad shorter products and cover the m equals 19 and m equals 20 boundary values.",
+        "correspondence": {
+          "conclusion": "The first conjunct asserts twenty-factor coverage for every stochastic matrix, while the second asserts existence of a stochastic matrix outside the nineteen-factor product set.",
+          "correspondence": "The frozen definitions, matrix entries, multiplication direction g * w, and two conjuncts match the fixed upstream claim after namespace renaming.",
+          "definitions": "The domain is the real three by three column-stochastic set, and G is the Eq. (10) union of the transposition with the real convex hull of the identity and V1, V2, V3.",
+          "hypotheses": "The target quantifies A over Matrix.colStochastic ℝ (Fin 3), permits repeated generators, and defines exact products recursively from the singleton identity set.",
+          "reviewer": "site-review-5l12Pjo9HaMQ9SgrvsEyhaKsOyWi00KR_TJ33QqaOSU",
+          "scope": "The fixed declaration proves the negation of the complete conjunction by refuting its first conjunct, without claiming that the nineteen-factor existential component is itself false.",
+          "source_statement": "The source asks whether the Theorem 3 upper bound of twenty factors is optimal and conjectures that it is, which is represented by the target conjunction."
+        },
+        "dependencies": "Solution.lean imports the target and pins TrureTuring revision 127a4c4469f9961df7d842b65d95551a569210a7 before applying the fixed result declaration.",
+        "domains": "All matrices use real entries and Fin 3 indices, with column stochasticity including nonnegativity and unit column sums as in the paper definition of s(3).",
+        "evidence": {
+          "audit_sha256": "a596bb33a2d3f5b18c39adfc08bddcfc0ca876f3cc6d3b4ef2f1177ecc301548",
+          "owner_pull_request": 1,
+          "proposal_sha256": "dbfca590d381fac1624e3ba7a2e1e42e86762279f76693de496d1ca98a251948"
+        },
+        "nonvacuity": "The upstream proof supplies an explicit rational stochastic witness outside the twenty-fold generated set, so the refutation is substantive and does not rely on an empty stochastic domain.",
+        "preparer": "site-publication-27122ad7584c971d672087448337fbf8a4632ec5",
+        "reviewer": "site-review-5l12Pjo9HaMQ9SgrvsEyhaKsOyWi00KR_TJ33QqaOSU",
+        "source_sha256": "97cd592c6cc51379f344c050edb89af2d2a38aa98b89ff43b9838649e971647b",
+        "target_digest": "9c89633c098e193c17371377cece40452e215b9083ab1abe855c822b6675da8f"
+      },
       "source": {
         "authors": [
           "Frederik vom Ende",
@@ -35,7 +59,7 @@
         "revision": "27122ad7584c971d672087448337fbf8a4632ec5",
         "sha256": "97cd592c6cc51379f344c050edb89af2d2a38aa98b89ff43b9838649e971647b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9c89633c098e193c17371377cece40452e215b9083ab1abe855c822b6675da8f"
     }
   }
